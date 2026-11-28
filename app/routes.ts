@@ -7,6 +7,7 @@ export default [
   route('bio', 'routes/bio.tsx'),
   route('contact', 'routes/contact.tsx'),
   route('merci', 'routes/merci.tsx'),
+  route('demo-paiement/:slug', 'routes/demo-paiement.tsx'),
   route('mentions-legales', 'routes/mentions-legales.tsx'),
   route('conditions-de-vente', 'routes/conditions-de-vente.tsx'),
   route('sitemap.xml', 'routes/sitemap.ts'),

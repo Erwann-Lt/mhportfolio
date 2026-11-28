@@ -16,5 +16,6 @@ export default {
     '/sitemap.xml',
     '/robots.txt',
     ...catalog.map((a) => `/tableaux/${a.slug}`),
+    ...catalog.map((a) => `/demo-paiement/${a.slug}`),
   ],
 } satisfies Config;

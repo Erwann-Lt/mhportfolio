@@ -53,9 +53,15 @@ export default function Purchase({ artwork: a }: { artwork: Artwork }) {
       <div className="mt-8 flex flex-wrap gap-3">
         {sale.kind === 'buy' ? (
           <>
-            <a href={sale.url} rel="noopener" className={primary}>
-              Acheter <Arrow className="size-4 transition-transform group-hover:translate-x-1" />
-            </a>
+            {sale.demo ? (
+              <Link to={sale.url} viewTransition className={primary}>
+                Acheter <Arrow className="size-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            ) : (
+              <a href={sale.url} rel="noopener" className={primary}>
+                Acheter <Arrow className="size-4 transition-transform group-hover:translate-x-1" />
+              </a>
+            )}
             <a href={ask} className={secondary}>Poser une question</a>
           </>
         ) : (

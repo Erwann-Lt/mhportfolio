@@ -15,6 +15,13 @@ export const site = {
   description:
     'Mickaël H., artiste peintre en Bretagne. Joker, Mario, Bardot, Gainsbourg… les icônes de la pop culture repeintes à la main.',
 
+  /**
+   * Paiement de démonstration : tant que c'est `true`, une œuvre avec un prix mais sans lien
+   * Stripe (`buyUrl`) affiche quand même « Acheter », qui mène à une page de paiement simulé.
+   * Passer à `false` dès que les vrais liens Stripe sont en place.
+   */
+  demoPayments: true,
+
   /** Texte affiché sous le bouton « Acheter ». */
   // TODO: adapter à votre façon d'expédier
   shipping: 'Œuvre originale et unique, signée. Emballage soigné, envoi suivi en France métropolitaine.',

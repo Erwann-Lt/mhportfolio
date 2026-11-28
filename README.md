@@ -42,6 +42,12 @@ status: 'vendu',                              // une fois vendu (ou 'reserve')
 - Prix sans lien → bouton **Je souhaite l'acquérir** (e-mail).
 - `status: 'vendu'` → badge **Vendu** partout, et proposition de commande.
 
+**Mode démonstration** : tant que `site.demoPayments` vaut `true` (`app/data/site.ts`), une œuvre
+avec un prix mais sans `buyUrl` affiche quand même « Acheter », qui mène à une page de paiement
+simulé (`/demo-paiement/<slug>`, aucune donnée demandée) puis à `/merci`. Les prix actuels marqués
+`// PRIX FICTIF` dans le catalogue sont à remplacer, et `demoPayments` à passer à `false`
+quand les vrais liens Stripe sont en place.
+
 Dans Stripe, régler chaque lien sur « limiter à 1 paiement », demander l'adresse de livraison,
 et rediriger après paiement vers `https://<votre-site>/merci`.
 
