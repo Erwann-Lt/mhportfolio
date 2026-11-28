@@ -26,6 +26,27 @@ npm run typecheck
 | Couleurs et polices | bloc `@theme` dans `app/app.css` |
 
 Le lien **Boutique** n'apparaît que si `site.shop` est renseigné.
+
+## Vendre une œuvre
+
+Le paiement passe par des **liens de paiement Stripe** (carte bancaire, PayPal, Apple Pay, Google Pay).
+Pour chaque tableau, dans `app/data/catalog.ts` :
+
+```ts
+price: 450,                                   // prix TTC en euros
+buyUrl: 'https://buy.stripe.com/xxxxxxxx',    // lien de paiement Stripe
+status: 'vendu',                              // une fois vendu (ou 'reserve')
+```
+
+- Prix + lien → bouton **Acheter**.
+- Prix sans lien → bouton **Je souhaite l'acquérir** (e-mail).
+- `status: 'vendu'` → badge **Vendu** partout, et proposition de commande.
+
+Dans Stripe, régler chaque lien sur « limiter à 1 paiement », demander l'adresse de livraison,
+et rediriger après paiement vers `https://<votre-site>/merci`.
+
+Les informations vendeur (nom, SIRET, adresse, médiateur) se complètent dans `legal`
+(`app/data/site.ts`) ; elles alimentent les pages *Mentions légales* et *Conditions de vente*.
 Une nouvelle œuvre ajoutée au catalogue est automatiquement pré-rendue et ajoutée au sitemap.
 
 ## Déploiement (Netlify)

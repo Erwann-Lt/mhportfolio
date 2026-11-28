@@ -26,7 +26,9 @@ export default function Footer() {
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5 text-[0.7rem] tracking-[0.2em] text-ash uppercase">
         <span>© {new Date().getFullYear()} {site.artist} — {site.tagline}, {site.location}</span>
-        <div className="flex gap-6">
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link to="/conditions-de-vente" className="hover:text-bone">CGV</Link>
+          <Link to="/mentions-legales" className="hover:text-bone">Mentions légales</Link>
           <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-bone">Instagram</a>
           <a href={`mailto:${site.email}`} className="hover:text-bone">E-mail</a>
           <button type="button" onClick={() => scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-1.5 uppercase hover:text-bone">

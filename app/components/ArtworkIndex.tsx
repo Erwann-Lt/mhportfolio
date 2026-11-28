@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, useViewTransitionState } from 'react-router';
 import type { Artwork } from '../data/artworks';
 import { Arrow } from './Icons';
+import { saleLabel } from '../lib/sale';
 
 /**
  * Liste typographique des œuvres. Au survol (souris), l'œuvre flotte sous le curseur.
@@ -62,6 +63,9 @@ export default function ArtworkIndex({ items }: { items: Artwork[] }) {
               <span className="flex items-center gap-6 text-right text-xs tracking-[0.2em] text-ash uppercase">
                 <span className="hidden sm:inline">{a.dimensions ?? ''}</span>
                 <span className="hidden tabular-nums sm:inline">{a.year}</span>
+                {saleLabel(a) && (
+                  <span className={`hidden tabular-nums md:inline ${a.status === 'vendu' || a.status === 'reserve' ? 'text-flame' : 'text-bone'}`}>{saleLabel(a)}</span>
+                )}
                 <Arrow dir="up-right" className="size-5 text-bone sm:size-6" />
               </span>
             </Link>

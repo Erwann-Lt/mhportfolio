@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import type { Route } from './+types/tableau';
 import Viewer from '../components/Viewer';
+import Purchase from '../components/Purchase';
 import Lightbox from '../components/Lightbox';
 import ArtworkTile from '../components/ArtworkTile';
 import NotFoundView from '../components/NotFoundView';
@@ -37,11 +38,9 @@ function ArtworkView({ index }: { index: number }) {
       ['Année', String(a.year)],
       ['Dimensions', a.dimensions],
       ['Technique', a.technique],
-      ['Statut', a.status && a.status[0].toUpperCase() + a.status.slice(1)],
     ] satisfies [string, string | undefined][]
   ).filter((s): s is [string, string] => Boolean(s[1]));
 
-  const mail = `mailto:${site.email}?subject=${encodeURIComponent(`Tableau « ${a.title} »`)}`;
 
   return (
     <>
@@ -109,12 +108,10 @@ function ArtworkView({ index }: { index: number }) {
                 ))}
               </dl>
 
-              <div className="mt-10 flex animate-rise flex-wrap gap-3" style={{ animationDelay: '450ms' }}>
-                <a href={mail} className="group inline-flex items-center gap-4 rounded-full bg-bone px-7 py-4 text-xs tracking-[0.2em] text-night uppercase transition-colors hover:bg-flame">
-                  Ce tableau m'intéresse <Arrow className="size-4 transition-transform group-hover:translate-x-1" />
-                </a>
+              <div className="mt-10 animate-rise" style={{ animationDelay: '450ms' }}>
+                <Purchase artwork={a} />
                 {site.shop && (
-                  <a href={site.shop} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full border border-bone/30 px-7 py-4 text-xs tracking-[0.2em] uppercase hover:border-bone">
+                  <a href={site.shop} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase hover:text-flame">
                     Boutique <Arrow dir="up-right" className="size-4" />
                   </a>
                 )}

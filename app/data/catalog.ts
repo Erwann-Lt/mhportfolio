@@ -6,6 +6,13 @@
  *  2. ajouter une entrée ci-dessous (l'ordre = l'ordre d'affichage).
  *
  * `color` : teinte dominante du tableau, utilisée pour l'ambiance de sa page.
+ *
+ * Vente :
+ *  - `price`  : prix TTC en euros (ex. 450). Sans prix, aucun bloc d'achat n'est affiché.
+ *  - `buyUrl` : lien de paiement Stripe (https://buy.stripe.com/...). Avec un prix et un lien,
+ *               le bouton « Acheter » apparaît (carte bancaire, Apple Pay, Google Pay, PayPal).
+ *               Avec un prix sans lien, le visiteur est invité à vous écrire.
+ *  - `status` : 'vendu' affiche « Vendu » et retire le bouton. 'reserve' affiche « Réservé ».
  */
 export type CatalogEntry = {
   slug: string;
@@ -14,7 +21,9 @@ export type CatalogEntry = {
   description: string;
   dimensions?: string;
   technique?: string;
-  status?: 'disponible' | 'vendu';
+  price?: number;
+  buyUrl?: string;
+  status?: 'disponible' | 'reserve' | 'vendu';
   color: string;
   images: { file: string; alt: string }[];
 };
